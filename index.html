@@ -902,6 +902,18 @@ html.rv .ph-card.rv-in.rv-on{transform:none;transition:opacity .8s cubic-bezier(
 .think-stop:focus-visible{outline:3px solid #FF3EA5;outline-offset:4px;border-radius:8px}
 @media (max-width:899px){.think-body{grid-template-columns:minmax(0,1fr)}.think-pics{order:-1}.think-route{padding:0 22px 58px}.think-stop:first-child{transform:translateX(-22px);align-items:flex-start}.think-stop:last-child{transform:translateX(calc(-100% + 22px));align-items:flex-end}.think-stop{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.think-copy{animation:none}.think-pics img{transition:none}}
+
+/* the wall page: pink from the top bar to the bottom, no skyline */
+.wallpg{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.wallpg .WallSection__pat{background:none!important}
+.wallpg>.pend{margin-top:auto;background:none!important;border-top:0}
+.wallpg>.pend .pend-links a{color:#0A0709}
+.wallpg>.pend .pend-links a:hover{color:#FFFFFF}
+.wallpg>.pend .pend-c{color:#0A0709}
+.wallpg>.pend .mback{color:#0A0709;border-color:#0A0709}
+.wallpg>.pend .mback:hover{background:rgba(10,7,9,.08)}
+.wallpg .phead{background:#0A0709;border-radius:18px;margin:16px 16px 4px;padding:22px 18px 24px}
+.wallpg .ph-hint{color:#0A0709}
 </style>
 <script>
 /**
@@ -1237,7 +1249,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 <template id="dc-Homepage"><div id="top" ref="{{root}}" style="width: 1440px; display: flex; flex-direction: column; background: #0A0709; font-family: 'Inter Tight', sans-serif; color: #FFFFFF">
 
   <dc-import name="HeroInk" lang="{{lang}}" on-lang="{{setLang}}" hint-size="1440px,900px"></dc-import>
-  <div class="sec"><section class="cl-sec grain" aria-labelledby="clients-h" style="width: 1440px; padding: 48px 0 64px; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif">
+  <div class="sec"><section class="cl-sec grain grainbg" aria-labelledby="clients-h" style="width: 1440px; padding: 48px 0 64px; font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif">
     <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; padding: 0 34px 44px">
       <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
         <span style="background: #000000; border: 2px solid #2A2530; color: #FFB01F; font-family: 'DotGothic16', monospace; font-size: 18px; letter-spacing: .14em; padding: 7px 14px 5px; border-radius: 6px">WORKED WITH</span>
@@ -1442,15 +1454,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 </div></template>
 <template id="dc-Kazi"><div class="grain" style="width: 1440px; height: 900px; position: relative; overflow: hidden; background-color: #0A0709; font-family: 'Bebas Neue', sans-serif; color: #FFFFFF">
 
-  <!-- route strip at the very top -->
-  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 26px; background: #000; overflow: hidden; z-index: 2; display: flex; align-items: center"><i style="position: absolute; left: 0; top: 0; bottom: 0; width: 64px; background: linear-gradient(90deg, #000, rgba(0,0,0,0)); pointer-events: none; z-index: 1"></i><i style="position: absolute; right: 0; top: 0; bottom: 0; width: 64px; background: linear-gradient(90deg, rgba(0,0,0,0), #000); pointer-events: none; z-index: 1"></i>
-    <div class="marq" style="font-family: 'DotGothic16', monospace; font-size: 14px; letter-spacing: .16em; color: #FFB01F">
-      <span style="padding-right: 48px">NAIROBI → EVERYWHERE · SELECTED WORK · 11 PROJECTS · 10 COUNTRIES · 3 CONTINENTS · </span>
-      <span style="padding-right: 48px">NAIROBI → EVERYWHERE · SELECTED WORK · 11 PROJECTS · 10 COUNTRIES · 3 CONTINENTS · </span>
-      <span style="padding-right: 48px">NAIROBI → EVERYWHERE · SELECTED WORK · 11 PROJECTS · 10 COUNTRIES · 3 CONTINENTS · </span>
-      <span style="padding-right: 48px">NAIROBI → EVERYWHERE · SELECTED WORK · 11 PROJECTS · 10 COUNTRIES · 3 CONTINENTS · </span>
-    </div>
-  </div>
+  
 
   <sc-if value="{{showNav}}" hint-placeholder-val="{{ true }}">
   <nav aria-label="Main" style="position: absolute; left: 20px; right: 20px; top: 40px; display: flex; gap: 10px; align-items: center; z-index: 8; font-family: 'Bricolage Grotesque', sans-serif">
@@ -1565,11 +1569,17 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 </div></template>
 <template id="dc-WallSection"><div class="pat" style="width: 1440px; height: 900px; position: relative; overflow: hidden; font-family: 'Inter Tight', 'Helvetica Neue', sans-serif; color: #FFFFFF">
 
-  <div style="position: absolute; left: 24px; right: 24px; top: 110px; height: 690px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 12px 16px; opacity: {{wallOp}}">
-    <sc-for list="{{tiles}}" as="it" hint-placeholder-count="53">
-      <button class="stk" onClick="{{it.pick}}" aria-label="Open {{it.label}}" style="flex: none; width: 140px; padding: 0; border: 5px solid #FFFFFF; border-radius: 10px; background: #FFFFFF; cursor: pointer; transform: rotate({{it.r}}deg); box-shadow: 5px 7px 0 rgba(10,7,9,.55)">
-        <img src="{{it.src}}" alt="" style="display: block; width: 100%; height: 86px; object-fit: cover; border-radius: 5px">
-      </button>
+  <div style="position: absolute; left: 0; right: 0; top: 104px; height: 680px; display: flex; flex-direction: column; justify-content: center; gap: 8px; opacity: {{wallOp}}">
+    <sc-for list="{{lanes}}" as="ln" hint-placeholder-count="5">
+      <div class="wlane" style="height: 124px; display: flex; align-items: center">
+        <div class="wrow {{ln.cls}}" style="animation-duration: {{ln.dur}}s">
+          <sc-for list="{{ln.items}}" as="it" hint-placeholder-count="22">
+            <button class="stk" onClick="{{it.pick}}" aria-label="Open {{it.label}}" style="flex: none; width: {{it.w}}px; padding: 0; border: 5px solid #FFFFFF; border-radius: 10px; background: #FFFFFF; cursor: pointer; transform: rotate({{it.r}}deg); box-shadow: 5px 7px 0 rgba(10,7,9,.55)">
+              <img src="{{it.src}}" alt="" style="display: block; width: 100%; height: 94px; object-fit: cover; border-radius: 5px">
+            </button>
+          </sc-for>
+        </div>
+      </div>
     </sc-for>
   </div>
 
@@ -3494,7 +3504,7 @@ class Component extends DCLogic {
       ['work', 'THE WORK', 'STAGE IJAYO: KAZI', 'next stop: work', '11 PROJECTS · BRANDING · CAMPAIGNS · PACKAGING · DIGITAL · EVENTS · BOOKS · 10 COUNTRIES · 3 CONTINENTS ·', 'KAZI KUMI NA MOJA · BRANDS · CAMPAIGNS · PACKAGING · DIGITAL · EVENTS · NCHI 10 · MABARA 3 ·', '#D6F20B'],
       ['wall', 'THE WALL', 'STAGE IJAYO: UKUTA', 'next stop: the wall', '53 MORE PIECES · BRANDS · PACKAGING · LATE NIGHTS ·', 'STAGE IJAYO · UKUTA · VIPANDE 53 · SIDE HUSTLES ZA USIKU ·', '#FF3EA5'],
       ['briefiq', 'MADE OUT OF CURIOSITY', 'KWA UDAKU', 'out of curiosity', 'BRIEFIQ · BUILT SOLO · LIVE IN BETA · A TOOL THAT ASKS BETTER QUESTIONS ·', 'BRIEFIQ · NILIJIJENGEA · IKO LIVE · INAULIZA MASWALI POA ·', '#F15325'],
-      ['about', 'ABOUT', 'STAGE IJAYO: MIMI', 'next stop: about me', 'PSYCH GRAD · SELF-TAUGHT · IN AGENCIES SINCE 2018 · FOUNDER, HER. DESIGN LAB ·', 'MIMI NI NANI · PSYCH GRAD · NILIJIFUNZA MWENYEWE · KWA GAME TANGU 2018 · HER. DESIGN LAB ·', '#FFFFFF'],
+      ['about', 'ABOUT', 'STAGE IJAYO: MIMI', 'next stop: about me', 'PSYCH GRAD · SELF-TAUGHT · IN AGENCIES SINCE 2019 · FOUNDER, HER. DESIGN LAB ·', 'MIMI NI NANI · PSYCH GRAD · NILIJIFUNZA MWENYEWE · KWA GAME TANGU 2019 · HER. DESIGN LAB ·', '#FFFFFF'],
       ['contact', 'LAST STOP: CONTACT', 'STAGE YA MWISHO: TUONGEE', 'last stop: let’s talk', 'LAST STOP · CONTACT · SEND THE BRIEF, NOT A VOICE NOTE ·', 'STAGE YA MWISHO · TUMA BRIEF, SI VOICE NOTE · SHUKA HAPA ·', '#FF6A12']
     ];
     return {
@@ -4796,7 +4806,7 @@ class Component extends DCLogic {
       for (let i = r; i < W.length; i += 5) {
         one.push({ src: B(W[i][0]), label: W[i][1].toLowerCase(), w: 140 + Math.round(rnd() * 40), r: Math.round((rnd() - .5) * 12), pick: () => this.setState({ open: i }) });
       }
-      return { cls: r % 2 ? 'rev' : '', dur: 64 + r * 9, items: one.concat(one) };
+      return { cls: r % 2 ? 'rev' : '', dur: 46 + r * 7, items: one.concat(one) };
     });
     /* the whole wall at once: every piece in one grid that fits the frame */
     let seed2 = 7; const rnd2 = () => { seed2 = (seed2 * 9301 + 49297) % 233280; return seed2 / 233280; };
@@ -5957,7 +5967,7 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
       h(TopBar, { back: '#home', backLabel: '← Home', title: 'SYLVIA MWIHAKI · SELECTED WORK' }),
       h('header', { className: 'phead' },
         h(Sky),
-        h(Led, null, 'SELECTED WORK · 11 PROJECTS'),
+        h(Led, null, 'SELECTED WORK · 12 PROJECTS'),
         h('h1', { className: 'ph1' }, 'SELECTED WORK'),
         h('p', { className: 'plead' }, 'Twelve projects, one Cannes Young Lions win, one Loeries pitch and a comic book about agency life. Open any of them for the full story: the brief, the thinking and the work.')),
       h('div', { className: 'wgrid' }, CASES.map(function (c, i) {
@@ -6061,11 +6071,12 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
   var STOPS = [
     ['Now', 'HER. Design Lab', 'Founder & creative director', 'My own studio. Branding, campaigns and packaging.'],
     ['Now', 'SKY Girls Kenya', 'Creative lead', 'Campaigns, the SKY Buzz video series and SKY Magazine, for girls aged 12 to 19.'],
-    ['Before', 'L’Oréal East Africa', 'Associate design consultant', 'Consulting work.'],
-    ['Before', '5DM', 'Deputy creative director', 'Led a team of 10 on Pernod Ricard (Jameson, Belaire) and Magical Kenya.'],
+    ['Now', 'L’Oréal East Africa', 'Associate design consultant', ''],
+    ['Before', 'DataMuse', 'Deputy creative director', 'Led a team of 10 on Pernod Ricard (Jameson, Belaire) and Magical Kenya.'],
     ['Before', 'Nendo', 'Art director', 'AVAC EXPrESSIVE-11, an HIV-prevention trial campaign that ran in 10 countries on three continents.'],
     ['Before', 'Burgeon Strategy', 'Senior art director', 'Health and development campaigns.'],
-    ['Before', 'Creative FCB (formerly VMLY&R)', 'Art director', 'Co-op Bank, Bank of Africa, Crown Paints, Dove and EABL.'],
+    ['Before', 'Creative FCB', 'Art director', 'Co-op Bank, Bank of Africa, Crown Paints, Dove and EABL.'],
+    ['Before', 'VMLY&R Kenya', 'Art director', ''],
     ['Before', 'The Village Creatives', 'Junior art director', 'Branding for banks and start-ups. First agency job.'],
     ['Studied', 'USIU-Africa', 'BA Psychology', 'Then taught myself design.']
   ];
@@ -6095,11 +6106,11 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
           h(Led, null, 'ABOUT ME'),
           h('h1', { className: 'ph1 small' }, 'I STUDIED ', h('mark', { className: 'mk pink' }, 'PSYCHOLOGY,'), ' THEN TAUGHT MYSELF ', h('mark', { className: 'mk lime' }, 'DESIGN.')),
           h('div', { className: 'achips' }, ['Creative director', 'Art director', 'Founder, HER. Design Lab', 'Illustrator & author'].map(function (t, k) { return h('span', { key: k, className: 'achip c' + k }, t); })),
-          h('p', { className: 'alead' }, 'I’m a creative director from Nairobi. I studied psychology at USIU-Africa, taught myself design, and have worked in agencies since 2018 on banks, beer, beauty and public health. I was deputy creative director at 5DM, leading a team of 10, and now run my own studio, HER. Design Lab.'),
+          h('p', { className: 'alead' }, 'I’m a creative director from Nairobi. I studied psychology at USIU-Africa, taught myself design, and have worked in agencies since 2019 on banks, beer, beauty and public health. I was deputy creative director at DataMuse, leading a team of 10, and now run my own studio, HER. Design Lab.'),
           h('div', { className: 'ascat a1' }, h(Stk, { id: '7bd9', r: -5 }), h(Stk, { id: '85fe', r: 6, style: { marginTop: '34px' } })))),
       h('section', { className: 'amore' },
           h('p', null, 'Growing up in Nairobi you switch languages a few times a day, and the slang changes before you’ve learned it. So every brief starts the same way for me: find out how the people on the other end live and talk. That’s how I approached AVAC’s HIV-prevention campaign, which ran in 10 countries across Africa, Asia and South America.'),
-          h('p', null, 'A lot of my agency work is freelance. I work out what the brand needs to say and who needs to hear it, find the idea, and hand it over once it’s approved. I don’t always see the numbers at the end, so on this site I show you the thinking: how I got from the brief to the work. And yes, the psychology degree comes in handy when a client says “just one small change”.')),
+          h('p', null, 'A lot of my agency work is freelance. I’m often brought in when a campaign is stuck, to find the idea, get it approved and hand it over. I don’t always see the numbers at the end, so on this site I show you the thinking: how I got from the brief to the work. And yes, the psychology degree comes in handy when a client says “just one small change”.')),
       h('section', { className: 'awins' },
         h('div', { className: 'awhead' }, h('h2', { className: 'ah2' }, 'WINS'), h(Stk, { id: '0d47', r: -7 }), h(Stk, { id: '6a00', r: 5, style: { marginTop: '-26px' } })),
         h('div', { className: 'winrow' }, WINS.map(function (w, k) {
@@ -6362,7 +6373,7 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
       return h('li', { key: k }, h('img', { src: c[0], alt: hide ? '' : c[1], style: { height: c[2] + 'px' }, loading: 'lazy', decoding: 'async' }));
     })); };
     var marq = function (L, rev) { return h('div', { className: 'cl-marq' }, h('div', { className: rev ? 'cl-run rev' : 'cl-run' }, row(L, false), row(L, true))); };
-    return h('section', { className: 'ph-sec ph-clients', 'aria-labelledby': 'ph-clients-h' },
+    return h('section', { className: 'ph-sec ph-clients grainbg', 'aria-labelledby': 'ph-clients-h' },
       h('span', { className: 'ph-think-chip' }, sh ? 'NIMEFANYIA KAZI · WORKED WITH' : 'WORKED WITH'),
       h('h2', { id: 'ph-clients-h', className: 'ph-h2 small beat' }, 'BRANDS I’VE ', h('mark', null, 'WORKED ON')),
       marq(CLIENTS, false),
@@ -6602,10 +6613,10 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
     var sh = lang === 'sh';
     /* [kicker, title, sheng kicker, sheng title, gloss, led line, sheng led line, colour] */
     var stops = {
-      work: ['01 / 05', 'WORK', 'STAGE IJAYO · 01 / 05', 'KAZI', 'work', '11 PROJECTS · BRANDING · CAMPAIGNS · PACKAGING · DIGITAL · EVENTS · 10 COUNTRIES · 3 CONTINENTS ·', 'KAZI KUMI NA MOJA · BRANDS · CAMPAIGNS · PACKAGING · NCHI 10 · MABARA 3 ·', '#D6F20B'],
+      work: ['01 / 05', 'WORK', 'STAGE IJAYO · 01 / 05', 'KAZI', 'work', '12 PROJECTS · BRANDING · CAMPAIGNS · PACKAGING · DIGITAL · EVENTS · 10 COUNTRIES · 3 CONTINENTS ·', 'KAZI KUMI NA MBILI · BRANDS · CAMPAIGNS · PACKAGING · NCHI 10 · MABARA 3 ·', '#D6F20B'],
       wall: ['02 / 05 · 53 MORE PIECES', 'THE WALL', 'STAGE IJAYO · 02 / 05 · VIPANDE 53', 'UKUTA', 'the wall', 'THE WALL · SIDE PROJECTS · LATE NIGHTS ·', 'STAGE IJAYO · UKUTA · SIDE HUSTLES ZA USIKU ·', '#FF3EA5'],
       briefiq: ['03 / 05 · OUT OF CURIOSITY', 'BRIEFIQ', 'STAGE IJAYO · 03 / 05 · KWA UDAKU', 'BRIEFIQ', 'out of curiosity', 'BRIEFIQ · BUILT SOLO · LIVE IN BETA ·', 'BRIEFIQ · NILIJIJENGEA · IKO LIVE ·', '#F15325'],
-      about: ['04 / 05', 'ABOUT ME', 'STAGE IJAYO · 04 / 05', 'MIMI', 'about me', 'PSYCH GRAD · SELF-TAUGHT · IN AGENCIES SINCE 2018 ·', 'MIMI NI NANI · PSYCH GRAD · KWA GAME TANGU 2018 ·', '#FFFFFF'],
+      about: ['04 / 05', 'ABOUT ME', 'STAGE IJAYO · 04 / 05', 'MIMI', 'about me', 'PSYCH GRAD · SELF-TAUGHT · IN AGENCIES SINCE 2019 ·', 'MIMI NI NANI · PSYCH GRAD · KWA GAME TANGU 2019 ·', '#FFFFFF'],
       contact: ['LAST STOP · 05 / 05', 'LET’S TALK', 'STAGE YA MWISHO · 05 / 05', 'TUONGEE', 'let’s talk', 'LAST STOP · SEND THE BRIEF, NOT A VOICE NOTE ·', 'STAGE YA MWISHO · TUMA BRIEF, SI VOICE NOTE ·', '#FF6A12']
     };
     var stop = function (id) { var b = stops[id]; return h(Stop, { id: id, kicker: sh ? b[2] : b[0], title: sh ? b[3] : b[1], gloss: sh ? b[4] : null, line: sh ? b[6] : b[5], col: b[7] }); };
@@ -6630,7 +6641,7 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
       window.addEventListener('keydown', key); document.body.style.overflow = 'hidden';
       return function () { window.removeEventListener('keydown', key); document.body.style.overflow = ''; };
     }, [open]);
-    return h('div', { id: 'top', className: 'page grainbg ph' },
+    return h('div', { id: 'top', className: 'page ph wallpg WallSection__pat' },
       h('div', { className: 'pbar' }, h('a', { className: 'mback', href: '#home' }, '← Home'), h('span', { className: 'pbar-t' }, 'THE WALL')),
       h('header', { className: 'phead' },
         h('span', { className: 'pled' }, WALL.length + ' MORE PIECES'),
@@ -6640,7 +6651,7 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
       h('div', { className: 'ph-wlanes' },
         h('div', { className: 'ph-wgrid' }, WALL.map(function (w, i) {
           return h('button', { key: i, type: 'button', className: 'ph-wtile', onClick: function () { setOpen(i); }, 'aria-label': w[1] + ': open it',
-            style: { transform: 'rotate(' + ((i % 3) - 1) * 2 + 'deg)', boxShadow: '6px 7px 0 ' + PAL[i % PAL.length] } },
+            style: { transform: 'rotate(' + ((i % 3) - 1) * 2 + 'deg)', boxShadow: '6px 7px 0 ' + ['#0A0709', '#D6F20B', '#FF6A12', '#FFFFFF'][i % 4] } },
             h('img', { src: B(w[0]), alt: '', loading: 'lazy' }));
         })), h('p', { className: 'ph-hint' }, 'TAP A PIECE TO OPEN IT')),
       open >= 0 ? h('div', { className: 'ph-lb', role: 'dialog', 'aria-modal': 'true', 'aria-label': WALL[open][1] },
@@ -6652,7 +6663,7 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
           h('button', { type: 'button', className: 'ph-btn white', onClick: function () { setOpen(at(open + 1)); }, 'aria-label': 'Next piece' }, '→'),
           h('a', { className: 'ph-btn lime', href: WALL[open][3], target: '_blank', rel: 'noopener' }, 'Behance ↗'),
           h('button', { type: 'button', className: 'ph-btn ghost', onClick: function () { setOpen(-1); } }, 'Back to the wall'))) : null,
-      h(window.R254EndBar));
+      h(window.R254EndBar, { noSky: true }));
   }
 
   window.R254Phone = { Home: PhoneHome, Wall: PhoneWall };
@@ -7094,12 +7105,12 @@ const SILENT_WAV="data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAf
   }
 
   function WallPage() {
-    return h('div', { id: 'top', className: 'page' },
+    return h('div', { id: 'top', className: 'page wallpg WallSection__pat' },
       h('div', { className: 'pbar' },
         h('a', { className: 'mback', href: '#home' }, '← Home'),
         h('span', { className: 'pbar-t' }, 'SYLVIA MWIHAKI · THE WALL')),
       h(DC.get('WallSection'), { lang: 'en' }),
-      h(window.R254EndBar));
+      h(window.R254EndBar, { noSky: true }));
   }
   function App() {
     var st = React.useState(route()), r = st[0], setR = st[1];
