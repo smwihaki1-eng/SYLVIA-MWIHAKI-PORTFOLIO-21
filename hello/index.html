@@ -157,7 +157,7 @@ footer.w{padding-block:22px;font-size:14px;color:var(--soft)}
   const TITLES = { lead: 'Creative lead', multi: 'Multidisciplinary creative', sad: 'Senior art director', ad: 'Art director', brand: 'Senior brand designer', design: 'Senior graphic designer', creative: 'Senior creative designer', illo: 'Illustrator and art director' };
   const title = Object.hasOwn(TITLES, take('as', 12)) ? TITLES[take('as', 12)] : TITLES.lead;
   const role = take('role', 70), ref = take('ref', 60), via = take('via', 10);
-  $('tag').textContent = title + (madrid ? ', moving to Madrid in February 2027' : ', Nairobi');
+  $('tag').textContent = title + (madrid ? '' : ', Nairobi');
   document.title = 'Sylvia Mwihaki, ' + title.toLowerCase();
 
   // Tells Sylvia's own sheet which link was opened and what was tapped. No cookies, nothing about the visitor.
