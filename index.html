@@ -16,7 +16,7 @@
 </style>
 <style id="clients-css">
 .cl-sec{position:relative;background:#0A0709;color:#fff;overflow:hidden}
-.cl-marq{position:relative;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.cl-marq{position:relative;overflow:hidden}
 .cl-run{display:flex;width:max-content;animation:clrun 90s linear infinite}
 .cl-run.rev{animation-direction:reverse;animation-duration:40s}
 .cl-marq:hover .cl-run{animation-play-state:paused}
@@ -105,11 +105,44 @@ window.R254_PI={'975176be87ea0ee45df03ac8fd55028a':'data:image/webp;base64,UklGR
 <style>/* no grain anywhere: clean black */
 .grainbg,.grain,.pend,.ph-stop,.ph-sec,[class*="__grain"]{background-image:none!important}
 
+.ph-cover.ph-panel{aspect-ratio:1124/1004}.ph-cover.ph-panel img{object-fit:cover}
+.wcover.wpanel img{object-fit:cover}
+.think-pics:not(.contain) img{object-fit:cover}
+.fmenu{width:46px;padding:0!important;justify-content:center;gap:0!important}
+.fmenu svg{width:20px;height:14px}
+@media (max-width:899px){.fmenu{width:44px}}
+/* gallery rows: every picture in a row shares one height, so rows end flush (no ragged gaps) */
+@media (min-width:701px){.grow.just{align-items:stretch}.grow.just>*{min-width:0}}
+@media (max-width:700px){.grow.pjust{display:flex!important;flex-wrap:wrap}.grow.pjust>*{flex:0 0 auto;min-width:0}}
+.ph-cards{align-items:stretch!important}.ph-card .ph-card-meta{flex:1 1 auto}.ph-card .ph-open{margin-top:auto}
+.ph-cards{padding-bottom:6px!important}
+/* the corner buttons sit together: music, spray can, menu, with even gaps */
+html .spraybtn{right:calc(env(safe-area-inset-right,0px) + 72px)!important}
+html .radio{right:calc(env(safe-area-inset-right,0px) + 122px)!important;top:calc(env(safe-area-inset-top,0px) + 14px)!important}
+@media (max-width:899px){html .spraybtn{right:calc(env(safe-area-inset-right,0px) + 68px)!important}html .radio{right:calc(env(safe-area-inset-right,0px) + 118px)!important;top:calc(env(safe-area-inset-top,0px) + 13px)!important}}
+.ph-lang>span:not(.ph-signhint){display:block!important;background:none!important;padding:0!important;color:#fff;font-weight:600;font-size:12px!important;line-height:1.3;max-width:none;white-space:nowrap}
+/* drift lives on the charm pile too, see tx.js */
+/* the hero's colour carries on down the page: a dark, soft-focus wash of the charm pile sits behind every dark section */
+html{background:#0A0709!important}body{background:transparent!important}
+#glowbg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#0A0709 url(bg-glow-2.webp) center/cover no-repeat}
+/* nothing ruled off under the hero */
+.ph-hero+.ph-sec,.ph-sec.ph-clients{border-top:0!important}
+/* Sheng note above the switch on phone */
+.ph-lang>span:not(.ph-signhint){order:-1}
+/* no fades at the screen edges, any size */
+.ph-stop-led::before,.ph-stop-led::after{display:none!important}
+/* About: receipt rides along while you read the timeline; stickers sit beside short entries */
+@media (min-width:1001px){.arleft{position:sticky;top:96px}.stops li .lstk{position:absolute;right:0;top:50%;max-width:none}}
+@media (max-width:1000px){.stops li .lstk{position:static;align-self:flex-end;margin:6px 4px 0 0;max-width:60%;transform:rotate(var(--r))!important}}
+html.on-home #radio,html.on-home .radio,html.on-home .spraybtn{display:none!important}
+/* the menu sits on the same dark wash as the pages */
+.mlay{background:#0A0709 url(bg-glow-2.webp) center/cover no-repeat!important}
 </style>
 </head>
 <body>
 <script src="countdown.js" data-every="visit" data-bg="3"></script>
 <script src="nv.js"></script>
+<script src="charms.js"></script>
 <script src="flow.js"></script>
 <script src="tx.js"></script>
 <style>
@@ -140,8 +173,8 @@ window.R254_PI={'975176be87ea0ee45df03ac8fd55028a':'data:image/webp;base64,UklGR
 /* every button shows the same pink focus ring as the links */
 button:focus-visible,[role="button"]:focus-visible,summary:focus-visible{outline:3px solid #FF3EA5!important;outline-offset:3px!important}
 /* phone: the floating corner buttons slide away while you read, and come back when you scroll up */
-.fmenu,.radio.mini,.spraybtn,.themebtn{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-html.ui-tuck .fmenu,html.ui-tuck .radio.mini,html.ui-tuck .spraybtn,html.ui-tuck .themebtn{transform:translateY(-110px)!important}
+.fmenu,.radio.mini,.spraybtn{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+html.ui-tuck .fmenu,html.ui-tuck .radio.mini,html.ui-tuck .spraybtn{transform:translateY(-110px)!important}
 .ph-aglab{margin-top:26px;font-size:12px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.55)}
 .ph-hero::after{flex:1 1 0!important}
 .ph-hero .ph-ink{display:none!important}
@@ -474,7 +507,7 @@ img.ph-still{object-fit:cover;object-position:100% 0;pointer-events:none}
 .ph-lead{margin:0;font-size:17px;line-height:1.5;max-width:640px}
 .ph-cards{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:none}
 /* the next card fades in at the edge instead of being sliced mid-word */
-.ph-cards{scroll-padding-inline:16px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent calc(100% - 4px));mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent calc(100% - 4px))}
+.ph-cards{scroll-padding-inline:16px}
 .ph-cards .ph-card{flex-basis:min(calc(100vw - 58px),420px)}
 .ph-rail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
 .ph-rail-nav{display:none;gap:10px;flex:none}
@@ -1312,7 +1345,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 </script>
 <script>(function(u){if(/AppleWebKit/.test(u)&&!/Chrome\/|Chromium|Edg\/|OPR\//.test(u))document.documentElement.classList.add("webkit")})(navigator.userAgent)</script>
 <div id="wrap"><div id="stage"><div id="boot">Loading the route…</div></div></div>
-<button class="fmenu" id="fmenu" type="button" data-off="1" aria-label="Open the menu">MENU <svg width="18" height="12" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M1 2h18M1 7h18M1 12h18"></path></svg></button>
+<button class="fmenu" id="fmenu" type="button" data-off="1" aria-label="Open the menu"><svg width="18" height="12" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M1 2h18M1 7h18M1 12h18"></path></svg></button>
 <div id="mlay-root"></div>
 <button type="button" class="radio mini" id="radio" title="Ride the matatu: music and night lights" aria-pressed="false" aria-label="Ride the matatu: play the music and turn on the night lights"><span class="spk" aria-hidden="true"></span><span class="rtxt"><b id="radio-t">Ride the matatu</b><small id="radio-s">Music + night lights</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 <template id="dc-Homepage"><div id="top" ref="{{root}}" style="width: 1440px; display: flex; flex-direction: column; background: #0A0709; font-family: 'Inter Tight', sans-serif; color: #FFFFFF">
@@ -1365,12 +1398,12 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 
 
   <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 140px; z-index: 4; pointer-events: none; background: linear-gradient(rgba(10,7,9,.55), rgba(10,7,9,0))"></div>
-  <div role="group" aria-label="Language for the whole page" style="position: absolute; left: 34px; top: 48px; z-index: 8; cursor: auto; display: flex; align-items: center; gap: 12px; font-family: 'Inter Tight', sans-serif">
+  <div role="group" aria-label="Language for the whole page" style="position: absolute; left: 34px; top: 26px; z-index: 8; cursor: auto; display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; font-family: 'Inter Tight', sans-serif">
     <div style="display: inline-flex; border: 2px solid #FFFFFF; border-radius: 999px; padding: 3px">
       <button onClick="{{toEn}}" aria-pressed="{{enOn}}" style="border: 0; border-radius: 999px; padding: 7px 16px; background: {{enBg}}; color: {{enFg}}; font: 700 14px 'Inter Tight', sans-serif; letter-spacing: .1em; cursor: pointer">ENGLISH</button>
       <button onClick="{{toSh}}" aria-pressed="{{shOn}}" style="border: 0; border-radius: 999px; padding: 7px 16px; background: {{shBg}}; color: {{shFg}}; font: 700 14px 'Inter Tight', sans-serif; letter-spacing: .1em; cursor: pointer">SHENG</button>
     </div>
-    <span style="display: none">{{langNote}}</span>
+    <span class="lang-note" style="white-space: nowrap; color: #FFFFFF; font: 600 13px/1.3 'Inter Tight', sans-serif">{{langNote}}</span>
   </div>
 
   <h1 aria-label="Sylvia Mwihaki Kimathi" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0">
@@ -1571,8 +1604,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
           </div>
 
           <div style="position: absolute; left: 530px; top: 0; right: 0; bottom: 0; background: {{c.panel}}">
-            <img class="cimg" src="{{c.src}}" alt="{{c.alt}}" style="position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); object-fit: contain; border-radius: 10px; display: block">
-            <span style="position: absolute; right: 22px; top: 22px; background: #050407; color: #FF3EA5; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .1em; padding: 5px 9px 4px; border-radius: 4px">{{c.ch}}</span>
+            <img class="cimg" src="{{c.src}}" alt="{{c.alt}}" loading="lazy" decoding="async" style="position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); object-fit: cover; border-radius: 10px; display: block">
           </div>
           <img class="cstk" src="{{c.stk}}" alt="" aria-hidden="true" style="position: absolute; left: 470px; bottom: 18px; width: 110px; transform: rotate({{c.stkR}}deg); filter: drop-shadow(0 4px 6px rgba(0,0,0,.45))">
         </div>
@@ -1582,10 +1614,10 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   </div>
 
   <!-- loose stickers around the stack -->
-  <img class="deco" src="b-85fee54ccfc13a1e9d02ec5605cb6ceb" alt="Sticker: it’s just a quick one" style="position: absolute; left: 26px; top: 648px; width: 112px; transform: rotate(-10deg); z-index: 4; filter: drop-shadow(0 5px 7px rgba(0,0,0,.5))">
+  <img class="deco" src="b-85fee54ccfc13a1e9d02ec5605cb6ceb" alt="Sticker: it’s just a quick one" style="position: absolute; left: 4px; top: 712px; width: 100px; transform: rotate(-10deg); z-index: 4; filter: drop-shadow(0 5px 7px rgba(0,0,0,.5))">
   <img class="deco" src="b-35bf19b91652c50a941bc02fe80612fa" alt="Sticker: HER. Design Lab" style="position: absolute; left: 30px; top: 214px; width: 92px; transform: rotate(8deg); z-index: 4; filter: drop-shadow(0 5px 7px rgba(0,0,0,.5))">
-  <img class="deco" src="b-1442489324c3f18710dc7916e5e6569d" alt="Sticker: self-taught" style="position: absolute; left: 1296px; top: 214px; width: 130px; transform: rotate(9deg); z-index: 4; filter: drop-shadow(0 5px 7px rgba(0,0,0,.5))">
-  <img class="deco" src="b-80c20b1f4d25b2e6efb01e89256ee1e1" alt="Sticker: made in Nairobi" style="position: absolute; left: 1322px; top: 616px; width: 96px; transform: rotate(-7deg); z-index: 4; filter: drop-shadow(0 5px 7px rgba(0,0,0,.5))">
+  <img class="deco" src="b-1442489324c3f18710dc7916e5e6569d" alt="Sticker: self-taught" style="position: absolute; left: 1366px; top: 214px; width: 86px; transform: rotate(9deg); z-index: 4; filter: drop-shadow(0 5px 7px rgba(0,0,0,.5))">
+  <img class="deco" src="b-80c20b1f4d25b2e6efb01e89256ee1e1" alt="Sticker: made in Nairobi" style="position: absolute; left: 1368px; top: 626px; width: 66px; transform: rotate(-7deg); z-index: 4; filter: drop-shadow(0 5px 7px rgba(0,0,0,.5))">
 
   <!-- the route: one stop per project -->
   <div style="position: absolute; left: 120px; right: 120px; top: 800px; display: flex; align-items: center; z-index: 5" role="tablist" aria-label="Projects">
@@ -1967,13 +1999,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
    ]
   ],
   "think": {
-   "imgs": [
-    "sf-kv2",
-    "sf-kv3",
-    "sf-kv1"
-   ],
+   "imgs": ["think-safaricom-1.webp", "think-safaricom-2.webp", "think-safaricom-3.webp"],
    "n": 3,
-   "fit": "contain"
+   "fit": "cover"
   }
  },
  {
@@ -2114,13 +2142,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
    ]
   ],
   "think": {
-   "imgs": [
-    "avac-clinic-1",
-    "avac-clinic-2",
-    "avac-jp-2"
-   ],
+   "imgs": ["think-avac-1.webp", "think-avac-2.webp", "think-avac-3.webp"],
    "n": 3,
-   "fit": "contain"
+   "fit": "cover"
   }
  },
  {
@@ -2312,14 +2336,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   ],
   "behance": "https://www.behance.net/gallery/250797469/HUSTLESASA-REBRAND",
   "think": {
-   "imgs": [
-    "hs-stage",
-    "hs-dna",
-    "hs-icons",
-    "hs-wall"
-   ],
+   "imgs": ["think-hustlesasa-1.webp", "think-hustlesasa-2.webp", "think-hustlesasa-3.webp", "think-hustlesasa-4.webp"],
    "n": 4,
-   "fit": "contain"
+   "fit": "cover"
   }
  },
  {
@@ -2424,30 +2443,15 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
    ],
    {
     "c": "SkyQuest",
-    "t": "The game’s launch: the coming-soon teaser and the characters, then roll-up banners and A2 posters at the SKY Hub. Scan, play, make your move."
+    "t": "The game’s launch: the coming-soon teaser, the characters and roll-up banners at the SKY Hub. Scan, play, make your move."
    },
-   [
-    "three",
-    [
-     "sq-soon",
-     "sq-chars",
-     "sq-first"
-    ]
-   ],
    [
     "four",
     [
+     "sq-soon",
+     "sq-chars",
      "sq-roll1",
-     "sq-roll2",
-     "sq-roll3",
-     "sq-roll4"
-    ]
-   ],
-   [
-    "two",
-    [
-     "sq-a2-1",
-     "sq-a2-2"
+     "sq-roll3"
     ]
    ],
    {
@@ -2493,13 +2497,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
    ]
   ],
   "think": {
-   "imgs": [
-    "sky-ar1",
-    "sky-wk1",
-    "cover-sky"
-   ],
+   "imgs": ["think-sky-1.webp", "think-sky-2.webp", "think-sky-3.webp"],
    "n": 3,
-   "fit": "contain"
+   "fit": "cover"
   }
  },
  {
@@ -2606,14 +2606,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
    ]
   ],
   "think": {
-   "imgs": [
-    "skyr2-reality",
-    "skyr2-results",
-    "skyr2-channels",
-    "skyr2-mything"
-   ],
+   "imgs": ["think-sky-report-1.webp", "think-sky-report-2.webp", "think-sky-report-3.webp", "think-sky-report-4.webp"],
    "n": 4,
-   "fit": "contain"
+   "fit": "cover"
   }
  },
  {
@@ -2745,13 +2740,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
    ]
   ],
   "think": {
-   "imgs": [
-    "chv-kv-bottle",
-    "chv-sm1",
-    "chv-kv-king"
-   ],
+   "imgs": ["think-chivas-1.webp", "think-chivas-2.webp", "think-chivas-3.webp"],
    "n": 3,
-   "fit": "contain"
+   "fit": "cover"
   }
  },
  {
@@ -2855,14 +2846,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
    ]
   ],
   "think": {
-   "imgs": [
-    "cover-signs",
-    "signs-d-symptoms",
-    "signs-d-foot",
-    "signs-d-signs"
-   ],
+   "imgs": ["think-signs-1.webp", "think-signs-2.webp", "think-signs-3.webp", "think-signs-4.webp"],
    "n": 4,
-   "fit": "contain"
+   "fit": "cover"
   }
  },
  {
@@ -3084,13 +3070,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   ],
   "behance": "https://www.behance.net/gallery/219552299/kenya-kwenye-lens",
   "think": {
-   "imgs": [
-    "lens-06",
-    "lens-02",
-    "lens-03"
-   ],
+   "imgs": ["think-lens-1.webp", "think-lens-2.webp", "think-lens-3.webp"],
    "n": 3,
-   "fit": "contain"
+   "fit": "cover"
   }
  },
  {
@@ -3199,13 +3181,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   ],
   "behance": "https://www.behance.net/gallery/250806059/TUNATAKA-AMANI-CAMPAIGN",
   "think": {
-   "imgs": [
-    "tunataka-08",
-    "tunataka-02",
-    "tunataka-03"
-   ],
+   "imgs": ["think-tunataka-1.webp", "think-tunataka-2.webp", "think-tunataka-3.webp"],
    "n": 3,
-   "fit": "contain"
+   "fit": "cover"
   }
  },
  {
@@ -3280,13 +3258,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   ],
   "behance": "https://www.behance.net/gallery/222315633/Hadithi-Tea-branding",
   "think": {
-   "imgs": [
-    "cover-hadithi",
-    "hadithi-p20",
-    "hadithi-p19"
-   ],
+   "imgs": ["think-hadithi-1.webp", "think-hadithi-2.webp", "think-hadithi-3.webp"],
    "n": 3,
-   "fit": "contain"
+   "fit": "cover"
   }
  },
  {
@@ -3375,13 +3349,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
    ]
   ],
   "think": {
-   "imgs": [
-    "hero-book",
-    "book-03c",
-    "book-02"
-   ],
+   "imgs": ["think-book-1.webp", "think-book-2.webp", "think-book-3.webp"],
    "n": 3,
-   "fit": "contain"
+   "fit": "cover"
   }
  }
 ];</script>
@@ -3577,7 +3547,7 @@ class Component extends DCLogic {
       ['work', 'THE WORK', 'STAGE IJAYO: KAZI', 'next stop: work', '11 PROJECTS · BRANDING · CAMPAIGNS · PACKAGING · DIGITAL · EVENTS · BOOKS · 10 COUNTRIES · 3 CONTINENTS ·', 'KAZI KUMI NA MOJA · BRANDS · CAMPAIGNS · PACKAGING · DIGITAL · EVENTS · NCHI 10 · MABARA 3 ·', '#D6F20B'],
       ['wall', 'THE WALL', 'STAGE IJAYO: UKUTA', 'next stop: the wall', '53 MORE PIECES · BRANDS · PACKAGING · LATE NIGHTS ·', 'STAGE IJAYO · UKUTA · VIPANDE 53 · SIDE HUSTLES ZA USIKU ·', '#FF3EA5'],
       ['briefiq', 'MADE OUT OF CURIOSITY', 'KWA UDAKU', 'out of curiosity', 'BRIEFIQ · BUILT SOLO · LIVE IN BETA · A TOOL THAT ASKS BETTER QUESTIONS ·', 'BRIEFIQ · NILIJIJENGEA · IKO LIVE · INAULIZA MASWALI POA ·', '#F15325'],
-      ['about', 'ABOUT', 'STAGE IJAYO: MIMI', 'next stop: about me', 'PSYCH GRAD · SELF-TAUGHT · IN AGENCIES SINCE 2019 · FOUNDER, HER. DESIGN LAB ·', 'MIMI NI NANI · PSYCH GRAD · NILIJIFUNZA MWENYEWE · KWA GAME TANGU 2019 · HER. DESIGN LAB ·', '#FFFFFF'],
+      ['about', 'ABOUT', 'STAGE IJAYO: MIMI', 'next stop: about me', 'PSYCH GRAD · SELF-TAUGHT · IN AGENCIES SINCE 2018 · FOUNDER, HER. DESIGN LAB ·', 'MIMI NI NANI · PSYCH GRAD · NILIJIFUNZA MWENYEWE · KWA GAME TANGU 2018 · HER. DESIGN LAB ·', '#FFFFFF'],
       ['contact', 'LAST STOP: CONTACT', 'STAGE YA MWISHO: TUONGEE', 'last stop: let’s talk', 'LAST STOP · CONTACT · SEND THE BRIEF, NOT A VOICE NOTE ·', 'STAGE YA MWISHO · TUMA BRIEF, SI VOICE NOTE · SHUKA HAPA ·', '#FF6A12']
     ];
     return {
@@ -4539,7 +4509,7 @@ class Component extends DCLogic {
     return {
       ...(() => { const sh = (this.props.lang || st.lang || 'en') === 'sh'; const set = (l) => { if (this.props.onLang) this.props.onLang(l); else this.setState({ lang: l }); };
         return { enOn: sh ? 'false' : 'true', shOn: sh ? 'true' : 'false', enBg: sh ? 'transparent' : '#FFFFFF', enFg: sh ? '#FFFFFF' : '#0A0709', shBg: sh ? '#D6F20B' : 'transparent', shFg: sh ? '#0A0709' : '#FFFFFF',
-          toEn: () => set('en'), toSh: () => set('sh'), langNote: sh ? 'Poa! Sasa uko kwa Sheng. Tags ndogo zinakupea English.' : 'Learn some Sheng, Nairobi’s street slang: tap SHENG',
+          toEn: () => set('en'), toSh: () => set('sh'), langNote: sh ? 'Poa! Sasa uko kwa Sheng.' : 'Tap SHENG for Nairobi slang',
           intro: sh ? 'Mimi hutengeneza brands, campaigns na visual worlds. Na-enjoy kinaendelea karibu na sisi: culture, story za watu na vitu vidogo worth ku-explore. Mara nyingi kabla chai yangu ipoe.' : 'I make brands, campaigns and visual worlds. I’m interested in what’s happening around us: the culture, the conversations and the little details worth exploring. Usually before my chai gets cold.',
           ride: sh ? 'Design inabeba idea kutoka Nairobi hadi kila mahali.' : 'Design takes an idea from Nairobi to everywhere.',
           lk1: sh ? 'Cheki kazi →' : 'See the work →', lk2: 'PDF portfolio ↓' }; })(),
@@ -4682,7 +4652,7 @@ class Component extends DCLogic {
       let x;
       if (k < 0) x = -22 * Math.min(-k, 5);
       else if (k === 0) x = 0;
-      else if (k === 1) x = 1052;
+      else if (k === 1) x = 1112;
       else x = 1330;
       return {
         x, r: k === 1 ? 2.4 : k < 0 ? -0.6 * Math.min(-k, 3) : 0, s: k === 1 ? 0.965 : k < 0 ? Math.max(0.94, 1 - 0.015 * -k) : 1, cls: k === 0 ? 'card on' : 'card', peek: k === 1, nextGo: () => this.go(i), dim: k < 0 ? Math.max(0.55, 1 - 0.12 * -k) : 1, hidden: k === 0 ? 'false' : 'true',
@@ -4690,7 +4660,7 @@ class Component extends DCLogic {
         strip: (w.name + ' · ' + K.disc + ' · ' + K.dest + ' · ').repeat(3),
         stopLabel: pad(i + 1), cat: K.disc, dest: K.dest, insight: K.insight,
         name: w.name, fs: w.name.length > 30 ? 40 : w.name.length > 16 ? 54 : 76,
-        tag: w.tag, desc: w.desc, credit: w.credit, cta: L.cta, src: w.src, alt: w.alt,
+        tag: w.tag, desc: w.desc, credit: w.credit, cta: L.cta, src: 'panel-' + CASE_IDS[i] + '.webp', alt: w.alt,
         href: '#case-' + CASE_IDS[i], panel: ((window.R254_CASES || []).find((x) => x.id === CASE_IDS[i]) || {}).coverBg || '#050407', ch: 'CH ' + pad(i + 1), stk: CARD_STK[i % CARD_STK.length], stkR: (i % 2 ? 9 : -8)
       };
     });
@@ -6047,7 +6017,7 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
         h('p', { className: 'plead' }, 'Twelve projects, one Cannes Young Lions win, one Loeries pitch and a comic book about agency life. Open any of them for the full story: the brief, the thinking and the work.')),
       h('div', { className: 'wgrid' }, CASES.map(function (c, i) {
         return h('a', { key: c.id, className: 'wcard', href: '#case-' + c.id },
-          h('span', { className: 'wcover', style: { background: c.coverBg || '#1a1520' } }, h('img', { src: COVER(c), alt: c.title + ' cover', loading: 'lazy' })),
+          h('span', { className: 'wcover' + ((window.R254_WPANELS || []).indexOf(c.id) > -1 ? ' wpanel' : ''), style: { background: c.coverBg || '#1a1520' } }, h('img', { src: (window.R254_WPANELS || []).indexOf(c.id) > -1 ? 'wpanel-' + c.id + '.webp' : COVER(c), alt: c.title + ' cover', loading: 'lazy' })),
           h('span', { className: 'wmeta' },
             h('span', { className: 'wrow' }, h(Chip, { bg: PAL[i % PAL.length] }, c.catLabel.toUpperCase()), h(Led, null, pad(i + 1) + ' / ' + pad(CASES.length))),
             h('span', { className: 'wtitle' }, c.title.toUpperCase()),
@@ -6094,7 +6064,7 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
           h('h2', null, s.h),
           h('p', null, s.t)),
         h('div', { className: 'think-pics' + (p.fit === 'contain' ? ' contain' : ''), style: p.bg ? { background: p.bg } : null }, steps.map(function (st, k) {
-          return h('img', { key: k, src: W(st.img), alt: k === cur ? st.h : '', 'aria-hidden': k === cur ? null : 'true', className: k === cur ? 'on' : '', loading: 'lazy' });
+          return h('img', { key: k, src: /\.webp$/.test(st.img) ? st.img : W(st.img), alt: k === cur ? st.h : '', 'aria-hidden': k === cur ? null : 'true', className: k === cur ? 'on' : '', loading: 'lazy' });
         }))),
       h('div', { className: 'think-route' },
         h('div', { ref: bar, className: 'think-bar', role: 'slider', tabIndex: 0, 'aria-label': 'Step through the thinking', 'aria-valuemin': 1, 'aria-valuemax': n, 'aria-valuenow': cur + 1, 'aria-valuetext': s.k,
@@ -6146,12 +6116,11 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
   var STOPS = [
     ['Now', 'HER. Design Lab', 'Founder & creative director', 'My own studio. Branding, campaigns and packaging.'],
     ['Now', 'SKY Girls Kenya', 'Creative lead', 'Campaigns, the SKY Buzz video series and SKY Magazine, for girls aged 12 to 19.'],
-    ['Now', 'L’Oréal East Africa', 'Associate design consultant', ''],
-    ['Before', 'DataMuse', 'Deputy creative director', 'Led a team of 10 on Pernod Ricard (Jameson, Belaire) and Magical Kenya.'],
+    ['Before', 'L’Oréal East Africa', 'Associate design consultant', ''],
+    ['Before', '5DM', 'Deputy creative director', 'Led a team of 10 on Pernod Ricard (Jameson, Belaire) and Magical Kenya.'],
     ['Before', 'Nendo', 'Art director', 'AVAC EXPrESSIVE-11, an HIV-prevention trial campaign that ran in 10 countries on three continents.'],
     ['Before', 'Burgeon Strategy', 'Senior art director', 'Health and development campaigns.'],
-    ['Before', 'Creative FCB', 'Art director', 'Co-op Bank, Bank of Africa, Crown Paints, Dove and EABL.'],
-    ['Before', 'VMLY&R Kenya', 'Art director', ''],
+    ['Before', 'Creative FCB', 'Art director', 'Formerly Creative Y&R Kenya. Co-op Bank, Bank of Africa, Crown Paints, Dove and EABL.'],
     ['Before', 'The Village Creatives', 'Junior art director', 'Branding for banks and start-ups. First agency job.'],
     ['Studied', 'USIU-Africa', 'BA Psychology', 'Then taught myself design.']
   ];
@@ -6162,6 +6131,8 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
     ['w-one-show-jury-2027.webp', '2027', 'The One Show', 'Gaming jury member.', 'w-one-show-jury-2027.mp4']
   ];
   var SHELF = [["80c20b1f4d25b2e6efb01e89256ee1e1", "Made in Nairobi", 0.81], ["7bd99f5dc7f2b0c63e08a45a742f8b7d", "Make the logo bigger", 1.12], ["85fee54ccfc13a1e9d02ec5605cb6ceb", "It’s just a quick one", 1.82], ["e92e0268a9431e18110e8e081ea7efda", "Ctrl+S, trust issues", 1.153], ["6994b8915439c1fe95743fb3b936978c", "Can the white be more white?", 2.14], ["0d47ddbd3cca39ed7f912f32cca696b0", "Revision round 9 of 2", 1.993], ["6a002895e7e0d2479e686408d6f981db", "Exposure doesn’t pay rent", 1.823], ["12cfdfb5500a52be911c48acd2633f2a", "Cannes Lions Academy 30 under 30, first Kenyan ever", 1.0], ["9cc559aa13c18ba451cee7ec46cb63f7", "Out of office, stuck in traffic", 2.015], ["2d3d649914ffb16d1094f7db307bab0d", "Cannes Young Lions jury 2026", 2.331], ["60750d5bc007343384c5a3798b5cec82", "Winner, Cannes Young Lions Kenya 2025", 0.99], ["3cfe95130c5971c2248db29a3a451728", "Chai first, concepts later", 1.007]];
+  /* stickers spread down the timeline, beside the short entries */
+  var LSTK = { 2: ['e92e', -7, 104], 5: ['6994', 6, 86], 8: ['3cfe', -5, 110] };
   var DOES = ['Brand identity', 'Creative direction', 'Campaign concepts and key visuals', 'Packaging design', 'Illustration', 'Data visualisation', 'Multilingual projects'];
 
   var SK = {}; SHELF.forEach(function (k) { SK[k[0].slice(0, 4)] = k; });
@@ -6181,7 +6152,7 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
           h(Led, null, 'ABOUT ME'),
           h('h1', { className: 'ph1 small' }, 'I STUDIED ', h('mark', { className: 'mk pink' }, 'PSYCHOLOGY,'), ' THEN TAUGHT MYSELF ', h('mark', { className: 'mk lime' }, 'DESIGN.')),
           h('div', { className: 'achips' }, ['Creative director', 'Art director', 'Founder, HER. Design Lab', 'Illustrator & author'].map(function (t, k) { return h('span', { key: k, className: 'achip c' + k }, t); })),
-          h('p', { className: 'alead' }, 'I’m a creative director from Nairobi. I studied psychology at USIU-Africa, taught myself design, and have worked in agencies since 2019 on banks, beer, beauty and public health. I was deputy creative director at DataMuse, leading a team of 10, and now run my own studio, HER. Design Lab.'),
+          h('p', { className: 'alead' }, 'I’m a creative director from Nairobi. I studied psychology at USIU-Africa, taught myself design, and have worked in agencies since 2018 on banks, beer, beauty and public health. I was deputy creative director at 5DM, leading a team of 10, and now run my own studio, HER. Design Lab.'),
           h('div', { className: 'ascat a1' }, h(Stk, { id: '7bd9', r: -5 }), h(Stk, { id: '85fe', r: 6, style: { marginTop: '34px' } })))),
       h('section', { className: 'amore' },
           h('p', null, 'Growing up in Nairobi you switch languages a few times a day, and the slang changes before you’ve learned it. So every brief starts the same way for me: find out how the people on the other end live and talk. That’s how I approached AVAC’s HIV-prevention campaign, which ran in 10 countries across Africa, Asia and South America.'),
@@ -6215,9 +6186,11 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
               h('div', { className: 'rc', style: { marginTop: '10px' } }, 'THANK YOU · COME AGAIN'),
               h('div', { className: 'rbar', 'aria-hidden': 'true' }),
               h('div', { className: 'rc rfoot' }, 'KEEP THIS RECEIPT ✶ ASANTE SANA'))),
-          h('div', { className: 'ascat a2' }, h(Stk, { id: 'e92e', r: -6 }), h(Stk, { id: '6994', r: 5 }), h(Stk, { id: '3cfe', r: 7 }))),
+          null),
         h('ol', { className: 'stops' }, STOPS.map(function (s, k) {
-          return h('li', { key: k }, h('span', { className: 'when' }, s[0].toUpperCase()), h('b', null, s[1]), h('em', null, s[2]), s[3] ? h('p', null, s[3]) : null);
+          var st = LSTK[k];
+          return h('li', { key: k }, h('span', { className: 'when' }, s[0].toUpperCase()), h('b', null, s[1]), h('em', null, s[2]), s[3] ? h('p', null, s[3]) : null,
+            st ? h(Stk, { id: st[0], cls: 'lstk', hgt: st[2], style: { transform: 'translateY(-50%) rotate(' + st[1] + 'deg)', '--r': st[1] + 'deg' } }) : null);
         }))),
       h(EndBar));
   }
@@ -6419,7 +6392,7 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
         h('div', { className: 'ph-lang-sw' },
           h('button', { type: 'button', 'aria-pressed': String(!sh), className: !sh ? 'on' : '', onClick: function () { p.setLang('en'); } }, 'ENGLISH'),
           h('button', { type: 'button', 'aria-pressed': String(sh), className: sh ? 'on sh' : '', onClick: function () { p.setLang('sh'); } }, 'SHENG')),
-        h('span', null, sh ? 'Poa! Sasa uko kwa Sheng. Tags ndogo zinakupea English.' : 'Learn some Sheng, Nairobi’s street slang: tap SHENG'),
+        h('span', null, sh ? 'Poa! Sasa uko kwa Sheng.' : 'Tap SHENG for Nairobi slang'),
         h('span', { className: 'ph-signhint' }, (window.R254LITE && !window.NH_mount) ? (sh ? 'Kila sign ni stage ya route yangu. Menu inakupeleka kila moja.' : 'Each sign is a part of the site. The menu takes you to each one.') : '')),
       h('div', { className: 'ph-hero-in' },
         h('h1', { className: 'ph-name beat', 'aria-label': 'Sylvia Mwihaki Kimathi' }, NAME.map(function (w) {
@@ -6515,12 +6488,12 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
       h('div', { className: 'ph-cards', role: 'list' }, CASES.map(function (c, i) {
         var K = (window.R254_CARDS || {})[c.id] || { disc: c.catLabel.toUpperCase(), dest: '', insight: '' };
         return h('a', { key: c.id, role: 'listitem', className: 'ph-card', href: '#case-' + c.id },
-          h('span', { className: 'ph-cover', style: { background: c.coverBg || '#1a1520' } }, h('img', { src: COVER(c), alt: c.title + ' cover', loading: 'lazy' })),
+          h('span', { className: 'ph-cover' + ((window.R254_PANELS || []).indexOf(c.id) > -1 ? ' ph-panel' : ''), style: { background: c.coverBg || '#1a1520' } }, h('img', { src: (window.R254_PANELS || []).indexOf(c.id) > -1 ? 'panel-' + c.id + '.webp' : COVER(c), alt: c.title + ' cover', loading: 'lazy' })),
           h('span', { className: 'ph-card-meta' },
             h('span', { className: 'ph-card-tags' },
               h('span', { className: 'pchip', style: { background: PAL[i % PAL.length] } }, K.disc),
               K.dest ? h('span', { className: 'ph-dest' }, '● ' + K.dest) : null),
-            h('b', null, c.title.toUpperCase()),
+            h('b', null, c.id === 'book' ? 'THE DESIGNER’S GUIDE' : c.title.toUpperCase()),
             h('span', { className: 'ph-tag' }, c.tag),
             K.insight ? h('span', { className: 'ph-insight' }, h('b', null, 'The insight: '), K.insight) : null,
             h('span', { className: 'ph-open' }, 'Open the case →')));
@@ -6698,7 +6671,7 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
       work: ['01 / 05', 'WORK', 'STAGE IJAYO · 01 / 05', 'KAZI', 'work', '12 PROJECTS · BRANDING · CAMPAIGNS · PACKAGING · DIGITAL · EVENTS · 10 COUNTRIES · 3 CONTINENTS ·', 'KAZI KUMI NA MBILI · BRANDS · CAMPAIGNS · PACKAGING · NCHI 10 · MABARA 3 ·', '#D6F20B'],
       wall: ['02 / 05 · 53 MORE PIECES', 'THE WALL', 'STAGE IJAYO · 02 / 05 · VIPANDE 53', 'UKUTA', 'the wall', 'THE WALL · SIDE PROJECTS · LATE NIGHTS ·', 'STAGE IJAYO · UKUTA · SIDE HUSTLES ZA USIKU ·', '#FF3EA5'],
       briefiq: ['03 / 05 · OUT OF CURIOSITY', 'BRIEFIQ', 'STAGE IJAYO · 03 / 05 · KWA UDAKU', 'BRIEFIQ', 'out of curiosity', 'BRIEFIQ · BUILT SOLO · LIVE IN BETA ·', 'BRIEFIQ · NILIJIJENGEA · IKO LIVE ·', '#F15325'],
-      about: ['04 / 05', 'ABOUT ME', 'STAGE IJAYO · 04 / 05', 'MIMI', 'about me', 'PSYCH GRAD · SELF-TAUGHT · IN AGENCIES SINCE 2019 ·', 'MIMI NI NANI · PSYCH GRAD · KWA GAME TANGU 2019 ·', '#FFFFFF'],
+      about: ['04 / 05', 'ABOUT ME', 'STAGE IJAYO · 04 / 05', 'MIMI', 'about me', 'PSYCH GRAD · SELF-TAUGHT · IN AGENCIES SINCE 2018 ·', 'MIMI NI NANI · PSYCH GRAD · KWA GAME TANGU 2018 ·', '#FFFFFF'],
       contact: ['LAST STOP · 05 / 05', 'LET’S TALK', 'STAGE YA MWISHO · 05 / 05', 'TUONGEE', 'let’s talk', 'LAST STOP · SEND THE BRIEF, NOT A VOICE NOTE ·', 'STAGE YA MWISHO · TUMA BRIEF, SI VOICE NOTE ·', '#FF6A12']
     };
     var stop = function (id) { var b = stops[id]; return h(Stop, { id: id, kicker: sh ? b[2] : b[0], title: sh ? b[3] : b[1], gloss: sh ? b[4] : null, line: sh ? b[6] : b[5], col: b[7] }); };
@@ -7323,76 +7296,7 @@ const SILENT_WAV="data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAf
   if (document.readyState === 'complete') go(); else addEventListener('load', go);
 })();
 </script>
-<style>
-/* light mode (preview): white paper, ink type; LED signs and tickers stay dark as accents; shadows softer */
-.themebtn{display:none!important}html.menuopen .themebtn{display:flex!important}
-html.menuopen .themebtn{left:auto;bottom:auto;top:22px;right:168px}
-@media (max-width:899px){html.menuopen .themebtn{top:auto;right:auto;left:calc(env(safe-area-inset-left,0px) + 12px);bottom:calc(env(safe-area-inset-bottom,0px) + 62px)}}
-.themebtn{position:fixed;z-index:9999;left:calc(env(safe-area-inset-left,0px) + 16px);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);height:40px;padding:0 16px;border-radius:999px;border:2px solid #fff;background:#0A0709;color:#fff;font:700 14px 'Inter Tight',sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
-.themebtn:hover{transform:translateY(-2px)}.themebtn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-html.light .themebtn{background:#fff;color:#0A0709;border-color:#0A0709}
-html.light,html.light body{background:#FFFFFF;color:#0A0709;color-scheme:light}
-html.light .grain,html.light .grainbg{background-image:none!important}
-html.light #boot{color:#0A0709}
-html.light .ph-ink{display:none!important}
-html.light .ph-name{text-shadow:0 0 18px rgba(255,255,255,.85)}
-</style>
-<script>
-(function () {
-  var INK = [10, 7, 9];
-  function rgb(c) { var m = c && c.match(/rgba?\(([^)]+)\)/); if (!m) return null; var v = m[1].split(/[ ,/]+/).filter(Boolean).map(parseFloat); return { r: v[0], g: v[1], b: v[2], a: v.length > 3 ? v[3] : 1 }; }
-  function isInk(c) { return c && c.a > 0.45 && Math.abs(c.r - 10) < 14 && Math.abs(c.g - 7) < 14 && Math.abs(c.b - 9) < 16 && !(c.r === 0 && c.g === 0 && c.b === 0); }
-  function lum(c) { return (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) / 255; }
-  var on = false, q = 0, touched = [];
-  function set(el, prop, val, key) { if (!el.dataset[key]) { el.dataset[key] = el.style.getPropertyValue(prop) + '|' + el.style.getPropertyPriority(prop); touched.push([el, prop, key]); } el.style.setProperty(prop, val, 'important'); }
-  function paperBehind(el) {
-    for (var a = el; a && a !== document.documentElement; a = a.parentElement) {
-      if (a.dataset.ltb) return true;
-      var c = rgb(getComputedStyle(a).backgroundColor); if (c && c.a > 0.45) return false;
-      if (getComputedStyle(a).backgroundImage !== 'none' && a.tagName !== 'BODY' && !a.classList.contains('grain') && !a.classList.contains('grainbg')) return false;
-    }
-    return true;
-  }
-  function pass() {
-    q = 0; if (!on) return;
-    var all = document.body.getElementsByTagName('*');
-    for (var i = 0; i < all.length; i++) {
-      var el = all[i]; if (el.closest('.ride, .themebtn, canvas')) continue;
-      var cs = getComputedStyle(el), b = rgb(cs.backgroundColor);
-      /* only the big surfaces turn to paper; buttons, chips and signs stay black as accents */
-      if (isInk(b) && !el.dataset.ltb) { var rr = el.getBoundingClientRect(); if (el.tagName === 'BODY' || (rr.width >= Math.min(innerWidth * 0.5, 600) && rr.height >= 180)) set(el, 'background-color', 'rgba(255,255,255,' + b.a + ')', 'ltb'); }
-      /* softer shadows */
-      if (cs.boxShadow !== 'none' && !el.dataset.lts) set(el, 'box-shadow', cs.boxShadow.replace(/rgba?\(([^)]+)\)/g, function (m) { var c = rgb(m); return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + (c.a * 0.38).toFixed(2) + ')'; }), 'lts');
-      if (cs.filter.indexOf('drop-shadow') > -1 && !el.dataset.ltf) set(el, 'filter', cs.filter.replace(/rgba?\(([^)]+)\)/g, function (m) { var c = rgb(m); return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + (c.a * 0.4).toFixed(2) + ')'; }), 'ltf');
-    }
-    for (i = 0; i < all.length; i++) {
-      el = all[i]; if (el.dataset.ltc || el.closest('.ride, .themebtn')) continue;
-      var c = rgb(getComputedStyle(el).color);
-      if (c && lum(c) > 0.8 && c.r > 200 && c.g > 200 && c.b > 200 && paperBehind(el)) set(el, 'color', '#0A0709', 'ltc');
-      else if (c && Math.abs(c.r - 214) < 20 && c.g > 220 && c.b < 60 && paperBehind(el)) set(el, 'color', '#FF3EA5', 'ltc');
-      else if (c && c.r > 230 && Math.abs(c.g - 176) < 25 && c.b < 70 && paperBehind(el)) set(el, 'color', '#0A0709', 'ltc');
-      var bc = rgb(getComputedStyle(el).borderTopColor);
-      if (bc && getComputedStyle(el).borderTopWidth !== '0px' && lum(bc) > 0.85 && paperBehind(el.parentElement || el)) set(el, 'border-color', '#0A0709', 'ltd');
-    }
-  }
-  function soon() { if (on && !q) q = setTimeout(pass, 120); }
-  function apply(v) {
-    on = v; document.documentElement.classList.toggle('light', v);
-    btn.textContent = v ? '☾ Dark mode' : '☀ Light mode';
-    if (v) pass();
-    else { touched.forEach(function (t) { var o = (t[0].dataset[t[2]] || '|').split('|'); t[0].style.setProperty(t[1], o[0], o[1]); delete t[0].dataset[t[2]]; }); touched = []; }
-    try { localStorage.setItem('r254theme', v ? 'light' : 'dark'); } catch (e) {}
-  }
-  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'themebtn';
-  btn.onclick = function () { apply(!on); };
-  document.body.appendChild(btn);
-  new MutationObserver(soon).observe(document.body, { childList: true, subtree: true });
-  addEventListener('hashchange', function () { setTimeout(soon, 300); });
-  var start = /[?&]theme=light/.test(location.search); try { start = start || localStorage.getItem('r254theme') === 'light'; } catch (e) {}
-  apply(start);
-  window.R254Theme = apply;
-})();
-</script>
+
 
 <style>
 /* colour-per-stop: each stop is a solid livery colour; night only for the hero and the footer */
@@ -7444,6 +7348,8 @@ html.cstops .stopc{background-image:none!important}
   if (!/[?&]stops=0/.test(location.search)) window.R254Stops(true);
 })();
 </script>
+<script>window.R254_WPANELS = ['safaricom', 'avac', 'hustlesasa', 'sky', 'sky-report', 'chivas', 'signs', 'loeries', 'lens', 'tunataka', 'hadithi', 'book'];
+window.R254_PANELS = ['safaricom', 'avac', 'hustlesasa', 'sky', 'chivas', 'signs', 'loeries', 'lens', 'tunataka', 'hadithi', 'book'];</script>
 <script src="pics-home.js"></script>
 <script>
 /* the homepage's own pictures come first (pics-home.js). Everything else (the case studies, the wall page, About)
@@ -7458,5 +7364,86 @@ html.cstops .stopc{background-image:none!important}
 })();
 </script>
 
+<script>
+/* justified gallery rows: column widths follow each picture's shape, so all pictures in a row are the same height */
+(function () {
+  function ratio(el) {
+    var m = el.tagName === 'VIDEO' ? el : (el.querySelector && el.querySelector('img,video')) || el;
+    if (m.tagName === 'IMG') return m.naturalWidth ? m.naturalWidth / m.naturalHeight : 0;
+    if (m.tagName === 'VIDEO') return m.videoWidth ? m.videoWidth / m.videoHeight : 0;
+    return 0;
+  }
+  function fit(row) {
+    var kids = [].slice.call(row.children); if (kids.length < 2) return;
+    var rs = kids.map(ratio); if (rs.some(function (r) { return !r; })) return;
+    if (innerWidth <= 700) {
+      /* phones: two per line, each pair shares one height; an odd last picture takes the full width */
+      row.style.gridTemplateColumns = ''; row.classList.remove('just'); row.classList.add('pjust');
+      var g = parseFloat(getComputedStyle(row).columnGap) || 12;
+      for (var i = 0; i < kids.length; i += 2) {
+        if (i + 1 >= kids.length) { kids[i].style.width = '100%'; break; }
+        var t = rs[i] + rs[i + 1];
+        kids[i].style.width = 'calc((100% - ' + g + 'px) * ' + (rs[i] / t).toFixed(4) + ')';
+        kids[i + 1].style.width = 'calc((100% - ' + g + 'px) * ' + (rs[i + 1] / t).toFixed(4) + ')';
+      }
+      return;
+    }
+    row.classList.remove('pjust'); kids.forEach(function (k) { k.style.width = ''; });
+    row.style.gridTemplateColumns = rs.map(function (r) { return r.toFixed(4) + 'fr'; }).join(' ');
+    row.classList.add('just');
+  }
+  function all() { document.querySelectorAll('.grow').forEach(fit); }
+  document.addEventListener('load', function (e) { var t = e.target; if (t && (t.tagName === 'IMG') && t.closest && t.closest('.grow')) fit(t.closest('.grow')); }, true);
+  document.addEventListener('loadedmetadata', function (e) { var t = e.target; if (t && t.closest && t.closest('.grow')) fit(t.closest('.grow')); }, true);
+  new MutationObserver(function () { clearTimeout(all.t); all.t = setTimeout(all, 120); }).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener('resize', function () { clearTimeout(all.r); all.r = setTimeout(all, 150); });
+  addEventListener('hashchange', function () { setTimeout(all, 400); });
+})();
+</script>
+<div id="glowbg" aria-hidden="true"></div>
+<script>
+/* let the glow show through: big sections painted the page ink go see-through (the pink wall and white contact keep their colour) */
+(function () {
+  function clear() {
+    var vw = innerWidth;
+    document.querySelectorAll('#top, .page, [class*="__grain"], .wins-d, .pend, .cl-sec, .ph, .ph-sec, .ph-hero, .ph-foot, .phead').forEach(function (e) {
+      if (e.classList.contains('stopc')) return;   /* painted stops (the pink wall, white contact) keep their colour */
+      var c = getComputedStyle(e).backgroundColor;
+      if (c !== 'rgb(10, 7, 9)') return;
+      for (var q = e.parentElement; q && q !== document.body; q = q.parentElement) { if (q.dataset.glow) continue; var qc = getComputedStyle(q).backgroundColor; if (qc !== 'rgba(0, 0, 0, 0)' && qc !== 'transparent' && qc !== 'rgb(10, 7, 9)') return; }   /* sits on a coloured section (the pink wall): keep its dark panel so the copy reads */
+      var r = e.getBoundingClientRect(); if (r.width < vw * .6 || r.height < 120) return;
+      e.dataset.glow = '1'; e.style.backgroundColor = 'transparent';
+    });
+    var st = document.getElementById('stage'); if (st && getComputedStyle(st).backgroundColor === 'rgb(10, 7, 9)') st.style.backgroundColor = 'transparent';
+  }
+  var t; function soon() { clearTimeout(t); t = setTimeout(clear, 200); }
+  new MutationObserver(soon).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener('hashchange', function () { setTimeout(clear, 500); });
+  addEventListener('load', clear); setTimeout(clear, 1200);
+})();
+</script>
+<script>
+/* the hero fills the whole screen at any laptop/desktop size, so the page opens on the charms alone */
+(function(){
+  function fill(){
+    var st=document.getElementById('stage'),top=document.getElementById('top');if(!st||!top)return;
+    var hero=top.firstElementChild,nv=hero&&hero.querySelector('.nv');if(!nv||document.documentElement.clientWidth<900)return;
+    var m=getComputedStyle(st).transform,sc=1;if(m&&m!=='none')sc=parseFloat(m.split('(')[1])||1;
+    var H=Math.max(900,Math.ceil(window.innerHeight/sc));
+    if(hero.style.height!==H+'px'){hero.style.height=H+'px';nv.style.height=H+'px';}
+  }
+  addEventListener('resize',function(){setTimeout(fill,60)});addEventListener('hashchange',function(){setTimeout(fill,300)});
+  addEventListener('load',function(){fill();setTimeout(fill,800);setTimeout(fill,2500)});
+  new MutationObserver(function(){fill()}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<script>
+/* the top-corner matatu radio and spray can never show on the home page, whatever the screen size */
+(function(){
+  function home(){var h=(location.hash||'').replace('#','');return !(h==='the-wall'||h==='work-page'||h==='about-me'||h.indexOf('case-')===0);}
+  function set(){document.documentElement.classList.toggle('on-home',home());}
+  addEventListener('hashchange',set);set();
+})();
+</script>
 </body>
 </html>

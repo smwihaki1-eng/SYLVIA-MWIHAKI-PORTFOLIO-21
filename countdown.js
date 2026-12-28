@@ -251,6 +251,8 @@ void main(){
       if (vid) { try { vid.currentTime = 0; var q = vid.play(); if (q && q.catch) q.catch(function () {}); } catch (e) {} }
       var r = v ? v.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: innerHeight };
       var X = r.left + r.width * .5, Y = Math.min(innerHeight * .8, r.top + r.height * (phone ? .49 : .64));
+      var at = window.__pileAt && window.__pileAt(); if (at) { X = at[0]; Y = Math.min(innerHeight * .8, at[1]); }   /* the live charm pile: open on her name tag, and let the charms drop */
+      window.dispatchEvent(new Event('countdown-open'));
       var far = Math.hypot(Math.max(X, innerWidth - X), Math.max(Y, innerHeight - Y)) + 40;
       var ring = d.createElement('div'); ring.setAttribute('aria-hidden', 'true');
       ring.style.cssText = 'position:fixed;left:0;top:0;border-radius:50%;border:8px solid #D6F20B;box-sizing:border-box;pointer-events:none;z-index:2147483001';
@@ -298,7 +300,7 @@ void main(){
 
     /* green light: once the page and the signpost are up, or after 6 seconds whatever happens */
     var t0 = Date.now(), iv = setInterval(function () {
-      var hv = d.querySelector('.nv video'), up = d.readyState === 'complete' && hv && hv.readyState >= 2;   /* the hero video has its first frames */
+      var hv = d.querySelector('.nv video'), up = window.__pileReady || (d.readyState === 'complete' && hv && hv.readyState >= 2);   /* the hero video has its first frames */
       if (dead) clearInterval(iv); else if (up || Date.now() - t0 > beat * 5000 + 6000) { clearInterval(iv); api.ready(); }
     }, 120);
     setTimeout(end, beat * 5000 + 14000);

@@ -16,7 +16,7 @@
   var cv = null, cx = null, box = null, vid = null, hero = null;
   function find() {
     var b = document.querySelector('.nv'); if (!b) return false;
-    var v = b.querySelector('video'); if (!v) return false;
+    var v = b.querySelector('video') || b.querySelector('.pile-host'); if (!v) return false;   /* the charm pile drifts too */
     var top = document.getElementById('top');
     var h = top && top.firstElementChild && top.firstElementChild.contains(b) ? top.firstElementChild : b.closest('.ph-hero');
     if (!h) return false;
@@ -37,7 +37,9 @@
     var p = progress();
     if (mode === 'drift') {
       vid.style.transformOrigin = '50% 50%';
-      vid.style.transform = p > 0 ? 'translateY(' + (p * box.offsetHeight * 0.45).toFixed(1) + 'px) scale(' + (1 + 0.06 * p).toFixed(4) + ')' : '';
+      var sc = vid.tagName === 'VIDEO' ? ' scale(' + (1 + 0.06 * p).toFixed(4) + ')' : '';   /* no scale on the pile, so a click still lands on the charm under it */
+      if (vid.tagName !== 'VIDEO') window.__pileCut = Math.min(1, p * 2.2);
+      vid.style.transform = p > 0 ? 'translateY(' + (p * box.offsetHeight * (vid.tagName === 'VIDEO' ? 0.45 : -0.16)).toFixed(1) + 'px)' + sc : '';
       return false;
     }
     if (p <= 0.001) { cv.style.display = 'none'; vid.style.visibility = ''; return false; }
