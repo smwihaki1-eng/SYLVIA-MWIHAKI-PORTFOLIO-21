@@ -145,6 +145,8 @@ html .ph-hero .ph-role::before{white-space:nowrap!important;text-wrap:nowrap!imp
 html.pile-on .ph-hero .ph-hero-in{transform:translateY(-22px)}
 /* smaller English / Sheng switch on phone */
 html .ph-lang button{height:24px!important;padding:0 10px!important;font-size:10px!important}
+/* case study steps on small phones: labels wrap onto two short lines so they never run into each other */
+@media (max-width:480px){html .think-stops .think-stop{white-space:normal;max-width:18vw;text-align:center;line-height:1.2;font-size:11px;letter-spacing:-.01em}html .think-stops .think-stop:first-child{text-align:left}html .think-stops .think-stop:last-child{text-align:right}}
 </style>
 </head>
 <body>
