@@ -50,7 +50,7 @@
     var vh = window.innerHeight;
     // on screens shorter than the hero (most laptops), lift the welcome line and buttons so they sit inside the screen
     if (txt) {
-      var r = hero.getBoundingClientRect(), k = r.height / (hero.offsetHeight || r.height || 1), over = Math.max(0, r.height - vh);
+      var r = hero.getBoundingClientRect(), k = r.height / (hero.offsetHeight || r.height || 1), over = hero.classList.contains('ph-hero') ? 0 : Math.max(0, r.height - vh);   /* phones: no lift. On iPhone the screen height changes as Safari's bar hides, which made the welcome lines jump */
       txt.style.transform = over > 1 ? 'translateY(' + (-over / k).toFixed(1) + 'px)' : '';
     }
     if (!reduce) [].forEach.call(document.querySelectorAll('#top > :not(:first-child) h2, .ph-sec h2, .ph-stop-t'), function (el) {
