@@ -1552,6 +1552,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
       <a class="soc" href="https://www.instagram.com/sylvia__m.k" target="_blank" rel="noopener" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 2px solid #FFFFFF; display: inline-flex; align-items: center; font-weight: 700; font-size: 14px; letter-spacing: .1em">INSTAGRAM</a>
       <a class="soc" href="https://www.linkedin.com/in/sylvia-mwihaki" target="_blank" rel="noopener" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 2px solid #FFFFFF; display: inline-flex; align-items: center; font-weight: 700; font-size: 14px; letter-spacing: .1em">LINKEDIN</a>
       <a class="soc" href="Sylvia_Mwihaki_Portfolio_2026.pdf" target="_blank" rel="noopener" style="height: 40px; padding: 0 16px; border-radius: 999px; background: #D6F20B; color: #0A0709; display: inline-flex; align-items: center; font-weight: 700; font-size: 14px; letter-spacing: .1em">PDF PORTFOLIO ↓</a>
+      <a class="soc ratecard" href="Sylvia_Mwihaki_HER_Design_Lab_Rate_Card_2027_USD.pdf" target="_blank" rel="noopener" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 2px solid #FFFFFF; display: inline-flex; align-items: center; font-weight: 700; font-size: 14px; letter-spacing: .1em">RATE CARD ↓</a>
     </div>
   </div>
 
@@ -1790,7 +1791,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
       <h2 class="beat" style="position: absolute; left: 54px; top: 52px; width: 700px; margin: 0; font-family: 'Tumbler Karma', sans-serif; font-weight: 400; font-size: 96px; line-height: 1; letter-spacing: .01em"><span style="color: #FFFFFF">{{h1}}</span> <span style="color: #0A0709">BRIEF?</span></h2>
       <sc-if value="{{sh}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 58px; top: 154px; background: #FFFFFF; border: 2px solid #0A0709; border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 700">= got a brief?</span></sc-if>
 
-      <div style="position: absolute; left: 54px; top: 196px; width: 660px; display: flex; flex-direction: column; gap: 12px">
+      <div style="position: absolute; left: 54px; top: 196px; width: 660px; display: flex; flex-direction: column; gap: 20px">
         <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
           <div style="height: 52px; background: #FFFFFF; border-radius: 999px; display: flex; align-items: center; gap: 18px; padding: 0 7px 0 24px">
             <span style="width: 108px; flex: none; font-size: 13px; font-weight: 700; letter-spacing: .16em">{{r.k}}</span>
@@ -1802,8 +1803,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
         </sc-for>
       </div>
 
-      <div style="position: absolute; left: 54px; top: 536px; display: flex; gap: 12px">
+      <div style="position: absolute; left: 54px; top: 496px; display: flex; gap: 12px">
         <a class="bigbtn hbtn p" href="Sylvia_Mwihaki_Portfolio_2026.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 24px; border-radius: 999px; box-sizing: border-box; font: 700 16px 'Inter Tight', sans-serif; letter-spacing: 0; text-decoration: none; white-space: nowrap; cursor: pointer; background: #D6F20B; color: #0A0709; border: 0">Open PDF portfolio ↓</a>
+        <a class="bigbtn hbtn s ratecard" href="Sylvia_Mwihaki_HER_Design_Lab_Rate_Card_2027_USD.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 22px; border-radius: 999px; box-sizing: border-box; font: 700 16px 'Inter Tight', sans-serif; letter-spacing: 0; text-decoration: none; white-space: nowrap; cursor: pointer; background: transparent; color: #FFFFFF; border: 2px solid #FFFFFF">Rates ↓</a>
         <a class="bigbtn hbtn s" href="#work-page" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 22px; border-radius: 999px; box-sizing: border-box; font: 700 16px 'Inter Tight', sans-serif; letter-spacing: 0; text-decoration: none; white-space: nowrap; cursor: pointer; background: transparent; color: #FFFFFF; border: 2px solid #FFFFFF">One-minute version</a>
         <a class="bigbtn hbtn s" href="https://www.behance.net/smwihaki" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 22px; border-radius: 999px; box-sizing: border-box; font: 700 16px 'Inter Tight', sans-serif; letter-spacing: 0; text-decoration: none; white-space: nowrap; cursor: pointer; background: transparent; color: #FFFFFF; border: 2px solid #FFFFFF">More portfolio ↗</a>
       </div>
@@ -5786,7 +5788,6 @@ class Component extends DCLogic {
   renderVals() {
     const R = [
       ['EMAIL', 'smwihaki1@gmail.com', 'mailto:smwihaki1@gmail.com', true],
-      ['PHONE', '+254 704 766 251', 'tel:+254704766251', true],
       ['BEHANCE', 'behance.net/smwihaki ↗', 'https://www.behance.net/smwihaki', false],
       ['INSTAGRAM', '@sylvia__m.k ↗', 'https://www.instagram.com/sylvia__m.k', false],
       ['LINKEDIN', 'Sylvia Mwihaki ↗', 'https://www.linkedin.com/in/sylvia-mwihaki', false]
@@ -6285,7 +6286,6 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
   ];
   var ROWS = [
     ['EMAIL', 'smwihaki1@gmail.com', 'mailto:smwihaki1@gmail.com', true],
-    ['PHONE', '+254 704 766 251', 'tel:+254704766251', true],
     ['BEHANCE', 'behance.net/smwihaki ↗', 'https://www.behance.net/smwihaki', false],
     ['INSTAGRAM', '@sylvia__m.k ↗', 'https://www.instagram.com/sylvia__m.k', false],
     ['LINKEDIN', 'Sylvia Mwihaki ↗', 'https://www.linkedin.com/in/sylvia-mwihaki', false]
@@ -6594,6 +6594,7 @@ window.R254X = window.R254X || {}; R254X.tilePile = tilePile;
         })),
         h('div', { className: 'ph-links' },
           h('a', { className: 'ph-btn lime', href: PDF, target: '_blank', rel: 'noopener' }, 'Open PDF portfolio ↓'),
+          h('a', { className: 'ph-btn ghost ratecard', href: 'Sylvia_Mwihaki_HER_Design_Lab_Rate_Card_2027_USD.pdf', target: '_blank', rel: 'noopener' }, 'Rate card ↓'),
           h('a', { className: 'ph-btn white', href: '#work-page' }, 'One-minute version'),
           h('a', { className: 'ph-btn ghost', href: 'https://www.behance.net/smwihaki', target: '_blank', rel: 'noopener' }, 'More portfolio ↗')),
         h('div', { className: 'ph-ticket' },
@@ -7453,6 +7454,21 @@ window.R254_PANELS = ['safaricom', 'avac', 'hustlesasa', 'sky', 'chivas', 'signs
   function home(){var h=(location.hash||'').replace('#','');return !(h==='the-wall'||h==='work-page'||h==='about-me'||h.indexOf('case-')===0);}
   function set(){document.documentElement.classList.toggle('on-home',home());}
   addEventListener('hashchange',set);set();
+})();
+</script>
+<script>
+/* Rate card by location: Kenya gets shillings, Europe gets euros, everyone else gets dollars. Only one card is ever offered. */
+(function(){
+  var B='Sylvia_Mwihaki_HER_Design_Lab_Rate_Card_2027_';
+  function cur(){
+    var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+    if(tz==='Africa/Nairobi')return 'KES';
+    if(/^Europe\//.test(tz)||/^Atlantic\/(Canary|Madeira|Azores|Faroe|Reykjavik)$/.test(tz))return 'EUR';
+    return 'USD';
+  }
+  var f=B+cur()+'.pdf';
+  function fix(e){var a=e.target&&e.target.closest&&e.target.closest('a.ratecard');if(a&&a.getAttribute('href')!==f)a.setAttribute('href',f)}
+  ['pointerdown','click','contextmenu','focusin'].forEach(function(t){document.addEventListener(t,fix,true)});
 })();
 </script>
 </body>
