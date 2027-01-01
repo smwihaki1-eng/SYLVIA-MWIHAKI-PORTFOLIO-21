@@ -457,10 +457,10 @@ function step(h){T+=h;
 function resize(){vw=cv.clientWidth||1;vh=cv.clientHeight||1;KS=(cv.getBoundingClientRect().width||vw)/vw;const cut=phone?0:Math.max(0,vh-innerHeight/KS);if(Math.abs(vh-cut-VV)>.5){VV=vh-cut;frameEl.style.setProperty('--cut',cut.toFixed(0)+'px')}
  const d=Math.min(devicePixelRatio||1,2)*resK*KS,m=Math.min(1,2300/(Math.max(vw,vh)*d)),W=Math.round(vw*d*m),H=Math.round(vh*d*m);
  if(W!==RW||H!==RH){RW=cv.width=W;RH=cv.height=H;gl.bindTexture(gl.TEXTURE_2D,ftex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,ftex,0)}
- if(!D)return;const slim=phone&&vw<600;
- if(key==='p'){const tab=vw>=600;VS=phone?(tab?Math.max(vw/720,Math.min(vw/740,vh/1240)):vw/720):Math.max(VV/1440,Math.min(vw/756,VV/1330));oy=phone?(tab?(vh-1214*VS)/2-44*VS:(function(){const BAND=46;let o=Math.min(54-44*VS,vh-BAND-1332*VS);if(o+27*VS<-60){VS=(vh-BAND+60)/1305;o=vh-BAND-1332*VS}return o})()):VV/2-690*VS}
- else{VS=Math.min(Math.max(VV/776,vw/1352),vw/1290);oy=(VV-776*VS)/2}
- visW=vw/VS;ox=vw/2-D.W/2*VS}
+ if(!D)return;const slim=phone&&vw<600;var GUT=0;
+ if(key==='p'){const tab=vw>=600;GUT=(phone&&!tab)?40:0;VS=phone?(tab?Math.max(vw/720,Math.min(vw/740,vh/1240)):(vw-GUT)/720):Math.max(VV/1440,Math.min(vw/756,VV/1330));oy=phone?(tab?(vh-1214*VS)/2-44*VS:(function(){const BAND=46;let o=Math.min(54-44*VS,vh-BAND-1332*VS);if(o+27*VS<-60){VS=(vh-BAND+60)/1305;o=vh-BAND-1332*VS}return o})()):VV/2-690*VS}
+ else{GUT=44;VS=Math.min(Math.max(VV/776,(vw-GUT)/1352),(vw-GUT)/1290);oy=(VV-776*VS)/2}
+ visW=vw/VS;ox=vw/2-D.W/2*VS+GUT/2}
 function makeHooks(){const c=document.createElement('canvas');const K=1.25;c.width=D.plate[2]*K;c.height=D.plate[3]*K;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.fillStyle='#fff';for(const n in D.ropes){g.beginPath();D.ropes[n].poly.forEach((p,i)=>g[i?'lineTo':'moveTo']((p[0]-D.plate[0])*K,(p[1]-D.plate[1])*K));g.closePath();g.fill()}tex.h=upload(c)}
 function setView(){const c=calm?0:shake,a=.004*c*Math.sin(T*39),sx=7*c*Math.sin(T*52),sy=9*c*Math.cos(T*47),kx=2*VS/vw,ky=2*VS/vh,cx=(vw/2-ox)/VS,cy=(vh/2-oy)/VS,C=Math.cos(a),S=Math.sin(a);
  view.set([C*kx,-S*ky,0,-S*kx,-C*ky,0,(-C*cx+S*cy+sx)*kx,(S*cx+C*cy-sy)*ky,1])}
