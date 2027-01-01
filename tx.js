@@ -39,7 +39,7 @@
       vid.style.transformOrigin = '50% 50%';
       var sc = vid.tagName === 'VIDEO' ? ' scale(' + (1 + 0.06 * p).toFixed(4) + ')' : '';   /* no scale on the pile, so a click still lands on the charm under it */
       if (vid.tagName !== 'VIDEO') window.__pileCut = Math.min(1, p * 2.2);
-      vid.style.transform = p > 0 ? 'translateY(' + (p * box.offsetHeight * (vid.tagName === 'VIDEO' ? 0.45 : -0.16)).toFixed(1) + 'px)' + sc : '';
+      vid.style.transform = p > 0 ? 'translateY(' + (p * box.offsetHeight * (vid.tagName === 'VIDEO' ? 0.45 : (window.innerWidth < 900 ? 0 : -0.16))).toFixed(1) + 'px)' + sc : '';
       return false;
     }
     if (p <= 0.001) { cv.style.display = 'none'; vid.style.visibility = ''; return false; }
